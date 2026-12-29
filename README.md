@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Compliance Checker
 
-## Getting Started
+An AI-powered document compliance analysis platform designed to automate technical document review, detect compliance violations, and provide evidence-based recommendations using Natural Language Processing (NLP), Machine Learning, Retrieval-Augmented Generation (RAG), and Large Language Models (LLMs).
 
-First, run the development server:
+## Key Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Multi-format document processing and OCR
+- Rule-based and ML-driven compliance validation
+- Sentence-level violation detection and correction
+- Semantic search and knowledge retrieval
+- Evidence-based LLM reasoning
+- Explainable AI (XAI) and recommendation traceability
+- Automated compliance reports and analytics
+- Conversational interface with document, image and voice input
+- Privacy-oriented architecture supporting offline AI processing
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Document Input] --> B[Document Processing]
+    B --> C[Sentence Segmentation]
+
+    K[Compliance Knowledge Base] --> E[Embeddings]
+    E --> V[Vector Database]
+    V --> F[RAG Retriever]
+
+    C --> D[Rule-Based Engine]
+    C --> M[ML Classifier]
+    C --> F
+
+    D --> G[Evidence Aggregation]
+    M --> G
+    F --> G
+
+    G --> H[LLM Reasoning and Explainable AI]
+    H --> I[Compliance Reports and Recommendations]
+    I --> J[Interactive Dashboard]
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Technology Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Component | Technologies |
+|---|---|
+| Frontend | React, Next.js, TypeScript, CSS |
+| Backend | Python, FastAPI |
+| Document Processing | PyMuPDF, pdfplumber, PaddleOCR |
+| NLP Classification | DeBERTa-v3, RoBERTa |
+| Embeddings | BGE-Large, E5-Large-v2, Snowflake Arctic Embed, GTE-Large |
+| Vector Database | Qdrant, FAISS, Milvus |
+| AI Reasoning | Qwen3, Llama 3.1, Mistral Small |
+| Explainable AI | Captum, LIME, SHAP |
+| Database | PostgreSQL |
+| Deployment | Docker, Docker Compose, Vercel |
+| Version Control | Git, GitHub |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+## Project Status
 
-To learn more about Next.js, take a look at the following resources:
+The frontend is operational, with the modular AI analysis pipeline undergoing incremental development and integration. The listed AI models and databases represent architectural alternatives.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Objective
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To deliver a scalable, explainable, and privacy-oriented compliance analysis platform that improves technical document quality, reduces manual review effort, and supports intelligent, evidence-based decision-making.
