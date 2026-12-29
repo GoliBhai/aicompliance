@@ -1,0 +1,1795 @@
+/* ======================================================
+   1. GLOBAL DARK THEME
+   ====================================================== */
+
+   :root {
+    color-scheme: dark;
+  
+    --text: #e8ebf1;
+    --muted: #a2adbd;
+    --line: #2d3747;
+    --blue: #86b6f4;
+    --rail: #101722;
+    --white: #151d29;
+    --surface: #1b2533;
+    --action-text: #101b2b;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--white);
+  }
+  
+  button,
+  textarea {
+    font: inherit;
+  }
+  
+  button {
+    cursor: pointer;
+    color: inherit;
+    transition: background 0.15s, color 0.15s;
+  }
+  
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+  }
+  
+  button:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #83b5fa;
+    outline-offset: 3px;
+  }
+  
+  button svg {
+    flex-shrink: 0;
+  }
+  
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  
+  /* ======================================================
+     2. APPLICATION LAYOUT
+     ====================================================== */
+  
+  .shell {
+    display: flex;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  
+  .main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .spacer {
+    flex: 1;
+  }
+  
+  /* ======================================================
+     3. SIDEBAR
+     ====================================================== */
+  
+  .sidebar {
+    width: 254px;
+    flex-shrink: 0;
+    background: var(--rail);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    padding: 17px 13px;
+    gap: 7px;
+    overflow: hidden;
+  }
+  
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 2px 18px;
+  }
+  
+  .brand-icon,
+  .hero-icon,
+  .small-shield {
+    display: grid;
+    place-items: center;
+    background: #22344d;
+    color: var(--blue);
+    flex-shrink: 0;
+  }
+  
+  .brand-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 10px;
+    background: var(--blue);
+    color: var(--action-text);
+  }
+  
+  .brand-label {
+    min-width: 0;
+    flex: 1;
+    white-space: nowrap;
+  }
+  
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    color: #a6b3c5;
+  }
+  
+  .icon-btn:hover {
+    background: #253247;
+    color: var(--blue);
+  }
+  
+  .new-chat,
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 14px;
+    border: 0;
+    text-align: left;
+    background: transparent;
+    border-radius: 8px;
+    min-height: 40px;
+    padding: 9px 11px;
+    width: 100%;
+    white-space: nowrap;
+  }
+  
+  .new-chat {
+    border: 1px solid #34455b;
+    background: var(--surface);
+    margin: 0 0 17px;
+    color: var(--blue);
+    font-weight: 600;
+  }
+  
+  .new-chat:hover {
+    background: #22354c;
+  }
+  
+  .nav-section {
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    color: #95a3b6;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 8px 11px 3px;
+  }
+  
+  .sidebar nav {
+    display: grid;
+    gap: 4px;
+  }
+  
+  .nav-item:hover {
+    background: #1d293a;
+  }
+  
+  .nav-item.selected {
+    background: #233650;
+    color: #a9ccff;
+    font-weight: 600;
+  }
+  
+  .nav-item span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .recents {
+    margin-top: 16px;
+  }
+  
+  .history {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+  
+  .history p {
+    font-size: 12px;
+    padding: 7px 11px;
+    color: var(--muted);
+  }
+  
+  .history-item {
+    font-size: 13px;
+    font-weight: 400;
+  }
+  
+  .sidebar-bottom {
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+  
+  .sidebar-bottom small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    white-space: nowrap;
+    padding: 9px 11px 0;
+  }
+  
+  /* ======================================================
+     4. COLLAPSIBLE SIDEBAR
+     ====================================================== */
+  
+  .collapsed .sidebar {
+    width: 67px;
+    padding: 17px 9px;
+  }
+  
+  .collapsed .brand {
+    justify-content: center;
+    padding-bottom: 15px;
+  }
+  
+  .collapsed .brand-label,
+  .collapsed .collapse-btn,
+  .collapsed .nav-section,
+  .collapsed .nav-item span,
+  .collapsed .new-chat span,
+  .collapsed .history p,
+  .collapsed .sidebar-bottom small {
+    display: none;
+  }
+  
+  .collapsed .nav-item,
+  .collapsed .new-chat {
+    justify-content: center;
+    padding: 9px;
+  }
+  
+  /* ======================================================
+     5. TOP HEADER
+     ====================================================== */
+  
+  .header {
+    height: 68px;
+    flex-shrink: 0;
+    border-bottom: 1px solid #283344;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 26px;
+  }
+  
+  .header h1 {
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #a2adbd;
+    white-space: nowrap;
+  }
+  
+  .status i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d6a652;
+  }
+  
+  .mobile-toggle,
+  .mobile-backdrop {
+    display: none;
+  }
+  
+  /* ======================================================
+     6. HOME SCREEN
+     ====================================================== */
+  
+  .assistant-view {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  
+  .welcome {
+    width: min(820px, 100%);
+    margin: auto;
+    padding: 35px 28px 25px;
+    text-align: center;
+  }
+  
+  .hero-icon {
+    width: 61px;
+    height: 61px;
+    border-radius: 19px;
+    margin: 0 auto 20px;
+  }
+  
+  .welcome h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+  }
+  
+  .welcome > p {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 12px 0 29px;
+    line-height: 1.6;
+  }
+  
+  /* ======================================================
+     7. CHAT INPUT BOX
+     ====================================================== */
+  
+  .composer {
+    background: var(--surface);
+    border: 1px solid #39475b;
+    border-radius: 18px;
+    padding: 13px 15px 11px;
+    box-shadow: 0 5px 22px #00000026;
+    text-align: left;
+  }
+  
+  .composer textarea {
+    display: block;
+    border: 0;
+    outline: none !important;
+    resize: vertical;
+    min-height: 55px;
+    max-height: 180px;
+    width: 100%;
+    color: var(--text);
+    background: transparent;
+    font-size: 16px;
+    line-height: 1.5;
+    padding: 7px 4px;
+  }
+  
+  .composer:focus-within {
+    border-color: #749ed6;
+    box-shadow: 0 0 0 2px #253950;
+  }
+  
+  .composer textarea::placeholder {
+    color: #9daabd;
+  }
+  
+  .composer-bar {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  
+  .attach-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: 0;
+    background: #263347;
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: #cbd5e4;
+    font-size: 13px;
+  }
+  
+  .attach-btn:hover {
+    background: #334258;
+  }
+  
+  .file-hint {
+    font-size: 11px;
+    color: #a0adbf;
+  }
+  
+  .voice {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .voice.recording {
+    background: #51262c;
+    color: #ffb0ac;
+  }
+  
+  .send-btn,
+  .primary-btn {
+    background: var(--blue);
+    color: var(--action-text);
+    border: 0;
+  }
+  
+  .send-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+  }
+  
+  .send-btn:not(:disabled):hover,
+  .primary-btn:hover {
+    background: #a7cafd;
+  }
+  
+  .notice {
+    min-height: 30px;
+    text-align: left;
+    color: #abb9ca;
+    font-size: 12px;
+    line-height: 1.4;
+    padding: 7px 3px;
+  }
+  
+  /* ======================================================
+     8. COMPLIANCE METRIC CARDS
+     ====================================================== */
+  
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    text-align: left;
+  }
+  
+  .metric {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    background: #1b2533;
+    border: 1px solid #2d3747;
+    border-radius: 12px;
+    padding: 13px 12px;
+    min-width: 0;
+  }
+  
+  .metric:hover {
+    border-color: #6b8bae;
+    background: #253348;
+  }
+  
+  .metric-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  
+  .blue {
+    color: #a3caff;
+    background: #283d59;
+  }
+  
+  .amber {
+    color: #f3bf78;
+    background: #3e2e20;
+  }
+  
+  .green {
+    color: #87d9b8;
+    background: #203d36;
+  }
+  
+  .purple {
+    color: #cbb6fa;
+    background: #372b4c;
+  }
+  
+  .metric-label {
+    color: #c0cbda;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  .metric strong {
+    font-size: 25px;
+    line-height: 1.15;
+    font-weight: 650;
+  }
+  
+  .metric small {
+    font-size: 10px;
+    color: #a5b1c2;
+    line-height: 1.4;
+  }
+  
+  /* ======================================================
+     9. ATTACHMENTS
+     ====================================================== */
+  
+  .attachments {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 3px 0 8px;
+  }
+  
+  .attachment {
+    max-width: 100%;
+    width: 235px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--line);
+    background: #1b2533;
+    border-radius: 8px;
+    padding: 5px 7px;
+  }
+  
+  .attachment span {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .attachment b,
+  .attachment small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .attachment b {
+    font-size: 12px;
+  }
+  
+  .attachment small {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  
+  .attachment .icon-btn {
+    width: 24px;
+    height: 24px;
+  }
+  
+  /* ======================================================
+     10. CONVERSATION MESSAGES
+     ====================================================== */
+  
+  .has-messages {
+    overflow: hidden;
+  }
+  
+  .message-scroll {
+    flex: 1;
+    overflow: auto;
+    min-height: 0;
+    padding: 35px 24px;
+  }
+  
+  .message-list {
+    max-width: 760px;
+    margin: auto;
+  }
+  
+  .message-group {
+    margin-bottom: 29px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  
+  .user-message {
+    align-self: flex-end;
+    background: #233650;
+    padding: 14px 17px;
+    border-radius: 14px 14px 4px 14px;
+    max-width: 85%;
+    word-break: break-word;
+  }
+  
+  .user-message p {
+    white-space: pre-wrap;
+    line-height: 1.5;
+  }
+  
+  .message-file {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 3px 0;
+    overflow-wrap: anywhere;
+  }
+  
+  .assistant-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  
+  .assistant-message strong {
+    font-size: 13px;
+  }
+  
+  .assistant-message p {
+    color: #abb9ca;
+    margin-top: 3px;
+  }
+  
+  .small-shield {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+  
+  .bottom-composer {
+    width: min(820px, 100%);
+    padding: 0 28px;
+    margin: auto;
+    flex-shrink: 0;
+  }
+  
+  /* ======================================================
+     11. DOCUMENTS, RISK ANALYSIS AND REPORTS
+     ====================================================== */
+  
+  .content {
+    overflow: auto;
+    flex: 1;
+    padding: 44px 38px;
+    max-width: 1200px;
+    width: 100%;
+    margin: auto;
+  }
+  
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 27px;
+  }
+  
+  .section-head h2 {
+    font-size: 29px;
+    letter-spacing: -0.025em;
+  }
+  
+  .section-head p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 9px;
+    line-height: 1.6;
+  }
+  
+  .primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  
+  .surface {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  
+  .empty {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 12px;
+    padding: 70px 20px;
+    text-align: center;
+  }
+  
+  .empty > svg {
+    color: #8cb7ef;
+  }
+  
+  .empty h3 {
+    font-size: 19px;
+  }
+  
+  .empty p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 450px;
+    margin-bottom: 8px;
+  }
+  
+  .document-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid var(--line);
+  }
+  
+  .document-row:last-child {
+    border-bottom: 0;
+  }
+  
+  .doc-info {
+    min-width: 0;
+    flex: 1;
+  }
+  
+  .doc-info strong,
+  .doc-info small {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  
+  .doc-info strong {
+    font-size: 14px;
+  }
+  
+  .doc-info small {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  
+  .tag {
+    font-size: 11px;
+    color: #f1cc82;
+    background: #3c3020;
+    padding: 5px 8px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+  
+  /* ======================================================
+     12. SETTINGS
+     ====================================================== */
+  
+  .settings {
+    padding: 25px;
+    display: grid;
+    gap: 10px;
+  }
+  
+  .settings h3 {
+    font-size: 16px;
+  }
+  
+  .settings p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 15px;
+  }
+  
+  /* ======================================================
+     13. FOOTER
+     ====================================================== */
+  
+  .assistant-view footer {
+    font-size: 11px;
+    color: #a0adbf;
+    text-align: center;
+    padding: 12px 15px 17px;
+    flex-shrink: 0;
+  }
+  
+  /* ======================================================
+     14. RESPONSIVE DESIGN
+     ====================================================== */
+  
+  @media (max-width: 1050px) {
+  
+    .metric-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  
+  }
+  
+  @media (max-width: 700px) {
+  
+    .sidebar,
+    .collapsed .sidebar {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 20;
+      width: 254px;
+      transform: translateX(-100%);
+      transition: transform 0.2s;
+      padding: 17px 13px;
+    }
+  
+    .sidebar.mobile-open {
+      transform: translateX(0);
+    }
+  
+    .collapsed .brand-label,
+    .collapsed .collapse-btn,
+    .collapsed .nav-section,
+    .collapsed .nav-item span,
+    .collapsed .new-chat span,
+    .collapsed .history p,
+    .collapsed .sidebar-bottom small {
+      display: revert;
+    }
+  
+    .collapsed .nav-item,
+    .collapsed .new-chat {
+      justify-content: flex-start;
+    }
+  
+    .mobile-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      border: 0;
+      background: #00000088;
+      z-index: 19;
+    }
+  
+    .desktop-toggle {
+      display: none;
+    }
+  
+    .mobile-toggle {
+      display: grid;
+    }
+  
+    .header {
+      padding: 0 12px;
+      gap: 8px;
+      height: 60px;
+    }
+  
+    .header h1 {
+      font-size: 15px;
+    }
+  
+    .status {
+      font-size: 10px;
+    }
+  
+    .welcome {
+      padding: 24px 15px 16px;
+    }
+  
+    .welcome > p {
+      font-size: 13px;
+    }
+  
+    .hero-icon {
+      width: 51px;
+      height: 51px;
+      margin-bottom: 15px;
+    }
+  
+    .file-hint {
+      display: none;
+    }
+  
+    .metric-grid {
+      gap: 8px;
+    }
+  
+    .metric {
+      padding: 10px;
+    }
+  
+    .content {
+      padding: 26px 15px;
+    }
+  
+    .section-head {
+      flex-wrap: wrap;
+    }
+  
+    .document-row {
+      gap: 7px;
+      padding: 10px;
+    }
+  
+    .tag {
+      font-size: 9px;
+    }
+  
+    .bottom-composer {
+      padding: 0 12px;
+    }
+  
+    .message-scroll {
+      padding: 25px 15px;
+    }
+  
+    .assistant-view footer {
+      font-size: 10px;
+    }
+  
+    .collapsed .brand {
+      justify-content: flex-start;
+    }
+  
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+  
+    * {
+      scroll-behavior: auto !important;
+      transition: none !important;
+    }
+  
+  }
+
+/* ======================================================
+   MODEL A — FROSTED GLASS UI
+   ====================================================== */
+
+   :root {
+    --text: #edf2f8;
+    --muted: #a4b3c7;
+  
+    --blue: #83b7fc;
+    --line: rgba(190, 211, 235, 0.16);
+  
+    --glass: rgba(150, 178, 210, 0.08);
+    --glass-hover: rgba(150, 178, 210, 0.15);
+    --glass-border: rgba(190, 211, 235, 0.20);
+  
+    --glass-shadow:
+      0 12px 35px rgba(0, 0, 0, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  
+  /* ======================================================
+     1. AMBIENT BACKGROUND
+     ====================================================== */
+  
+  html,
+  body {
+    background: #101721;
+  }
+  
+  .shell {
+    position: relative;
+  
+    background:
+      radial-gradient(
+        ellipse at 52% 35%,
+        rgba(36, 99, 175, 0.32),
+        transparent 42%
+      ),
+      radial-gradient(
+        ellipse at 76% 75%,
+        rgba(37, 73, 132, 0.17),
+        transparent 40%
+      ),
+      linear-gradient(
+        135deg,
+        #111923 0%,
+        #1a2433 48%,
+        #101720 100%
+      );
+  
+    padding: 22px;
+    gap: 24px;
+  }
+  
+  /* ======================================================
+     2. FLOATING GLASS SIDEBAR
+     ====================================================== */
+  
+  .sidebar {
+    width: 310px;
+  
+    height: min(660px, 100%);
+    align-self: flex-start;
+  
+    padding: 18px 14px;
+  
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.065),
+        rgba(255, 255, 255, 0.015)
+      ),
+      rgba(25, 36, 50, 0.55);
+  
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
+  
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+  
+    box-shadow: var(--glass-shadow);
+  
+    transition:
+      width 0.3s ease,
+      background 0.3s ease;
+  }
+  
+  /* ======================================================
+     3. SIDEBAR LOGO AND TITLE
+     ====================================================== */
+  
+  .brand {
+    gap: 10px;
+    padding: 6px 2px 24px;
+  }
+  
+  .brand-icon {
+    width: 37px;
+    height: 37px;
+  
+    color: #b6d6ff;
+  
+    background: linear-gradient(
+      145deg,
+      rgba(82, 148, 236, 0.4),
+      rgba(50, 93, 162, 0.18)
+    );
+  
+    border: 1px solid rgba(151, 196, 255, 0.25);
+    border-radius: 11px;
+  
+    box-shadow:
+      0 4px 14px rgba(56, 125, 221, 0.20);
+  }
+  
+  .brand-label {
+    min-width: 0;
+    flex: 1;
+  }
+  
+  .brand-title {
+    color: #f0f5ff;
+  
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.5px;
+  
+    white-space: normal;
+  }
+  
+  /* ======================================================
+     4. NEW CHAT BUTTON
+     ====================================================== */
+  
+  .new-chat {
+    min-height: 46px;
+  
+    color: #edf5ff;
+  
+    background: linear-gradient(
+      120deg,
+      rgba(73, 135, 214, 0.20),
+      rgba(138, 175, 223, 0.08)
+    );
+  
+    border: 1px solid rgba(128, 180, 246, 0.24);
+    border-radius: 12px;
+  
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  
+    transition:
+      background 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  }
+  
+  .new-chat:hover {
+    background: rgba(112, 165, 235, 0.20);
+  
+    border-color: rgba(157, 202, 255, 0.4);
+  
+    transform: translateY(-2px);
+  }
+  
+  /* ======================================================
+     5. SIDEBAR NAVIGATION
+     ====================================================== */
+  
+  .nav-item {
+    min-height: 47px;
+    border-radius: 11px;
+  
+    color: #d7e1ef;
+  
+    transition:
+      background 0.25s ease,
+      transform 0.25s ease;
+  }
+  
+  .nav-item:hover {
+    background: rgba(167, 193, 230, 0.08);
+  
+    transform: translateX(3px);
+  }
+  
+  .nav-item.selected {
+    color: #d5e8ff;
+  
+    background: linear-gradient(
+      110deg,
+      rgba(75, 135, 214, 0.20),
+      rgba(105, 149, 207, 0.05)
+    );
+  }
+  
+  .nav-section {
+    color: #8295ad;
+    font-size: 10px;
+    letter-spacing: 1.1px;
+  }
+  
+  .history {
+    scrollbar-width: thin;
+  }
+  
+  .sidebar-bottom {
+    border-top: 1px solid rgba(190, 211, 235, 0.16);
+  }
+  
+  /* ======================================================
+     6. COLLAPSED SIDEBAR
+     ====================================================== */
+  
+  .collapsed .sidebar {
+    width: 74px;
+    padding: 17px 9px;
+  }
+  
+  .collapsed .brand-label {
+    display: none;
+  }
+  
+  .collapsed .nav-item:hover {
+    transform: none;
+  }
+  
+  .collapsed .brand {
+    justify-content: center;
+  }
+  
+  /* ======================================================
+     7. MAIN WORKSPACE AND HEADER
+     ====================================================== */
+  
+  .main {
+    min-height: 0;
+    background: transparent;
+  }
+  
+  .header {
+    background: transparent;
+    border: none;
+  
+    padding: 0 12px;
+    height: 54px;
+  }
+  
+  .header h1 {
+    font-size: 17px;
+  }
+  
+  /* Hide the separate header on desktop when the sidebar
+     already displays the application title. */
+  
+  @media (min-width: 701px) {
+    .shell:not(.collapsed) .header {
+      display: none;
+    }
+  }
+  
+  /* ======================================================
+     8. WELCOME SCREEN
+     ====================================================== */
+  
+  .welcome {
+    width: min(980px, 100%);
+  
+    padding: 30px 20px;
+  
+    margin: auto;
+  }
+  
+  /* Model A uses a clean heading without an additional
+     shield icon above it. */
+  
+  .welcome > .hero-icon {
+    display: none;
+  }
+  
+  .welcome h2 {
+    font-size: clamp(26px, 3.4vw, 40px);
+  
+    font-weight: 650;
+    letter-spacing: -1.6px;
+  
+    color: #f1f5fb;
+  
+    text-shadow:
+      0 4px 25px rgba(112, 167, 235, 0.10);
+  }
+  
+  .welcome > p {
+    color: #a4b6ce;
+  
+    font-size: 16px;
+  
+    margin-top: 13px;
+    margin-bottom: 36px;
+  }
+  
+  /* ======================================================
+     9. FLOATING GLASS CHAT COMPOSER
+     ====================================================== */
+  
+  .composer {
+    position: relative;
+  
+    background:
+      linear-gradient(
+        120deg,
+        rgba(151, 181, 220, 0.15),
+        rgba(151, 181, 220, 0.04)
+      ),
+      rgba(26, 40, 59, 0.35);
+  
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
+  
+    border: 1px solid rgba(190, 215, 249, 0.36);
+  
+    border-radius: 23px;
+  
+    padding: 18px 19px 15px;
+  
+    box-shadow:
+      0 14px 35px rgba(0, 0, 0, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  
+  .composer:focus-within {
+    border-color: rgba(155, 203, 255, 0.72);
+  
+    box-shadow:
+      0 12px 40px rgba(37, 102, 194, 0.20),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 0 0 2px rgba(121, 177, 251, 0.08);
+  }
+  
+  .composer textarea {
+    min-height: 65px;
+  
+    font-size: 17px;
+  
+    color: #edf4ff;
+  
+    background: transparent;
+  }
+  
+  .composer textarea::placeholder {
+    color: #9eafc5;
+  }
+  
+  /* ======================================================
+     10. ATTACHMENTS BUTTON
+     ====================================================== */
+  
+  .attach-btn {
+    background: rgba(199, 222, 255, 0.08);
+  
+    color: #e0eafa;
+  
+    border: 1px solid rgba(190, 215, 249, 0.16);
+  
+    border-radius: 11px;
+  
+    padding: 10px 13px;
+  }
+  
+  .attach-btn:hover {
+    background: rgba(199, 222, 255, 0.15);
+  }
+  
+  .file-hint {
+    color: #9eafc5;
+  }
+  
+  .attachment {
+    background: rgba(190, 215, 249, 0.06);
+  
+    border: 1px solid rgba(190, 215, 249, 0.18);
+  
+    border-radius: 11px;
+  }
+  
+  /* ======================================================
+     11. VOICE AND SEND BUTTONS
+     ====================================================== */
+  
+  .voice {
+    width: 43px;
+    height: 43px;
+  
+    color: #ebf3ff;
+  
+    background: rgba(190, 215, 249, 0.08);
+  
+    border: 1px solid rgba(190, 215, 249, 0.16);
+    border-radius: 11px;
+  }
+  
+  .voice:hover {
+    color: #ffffff;
+  
+    background: rgba(190, 215, 249, 0.16);
+  }
+  
+  .voice.recording {
+    color: #ffb0ac;
+  
+    background: rgba(184, 55, 55, 0.24);
+  
+    border: 1px solid rgba(255, 100, 100, 0.3);
+  }
+  
+  .send-btn {
+    width: 43px;
+    height: 43px;
+  
+    color: #ffffff;
+  
+    border-radius: 11px;
+  
+    background: linear-gradient(
+      145deg,
+      #72a8ec,
+      #3869b5
+    );
+  
+    border: 1px solid rgba(163, 205, 255, 0.35);
+  
+    box-shadow:
+      0 4px 15px rgba(54, 117, 210, 0.25);
+  
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  
+  .send-btn:not(:disabled):hover {
+    background: linear-gradient(
+      145deg,
+      #8cbcff,
+      #4b7dcc
+    );
+  
+    transform: translateY(-2px);
+  
+    box-shadow:
+      0 6px 20px rgba(54, 117, 210, 0.4);
+  }
+  
+  /* Maintain visibility of the send button when disabled. */
+  
+  .send-btn:disabled {
+    opacity: 0.55;
+  }
+  
+  /* ======================================================
+     12. FLOATING METRIC CARDS
+     ====================================================== */
+  
+  .metric-grid {
+    display: grid;
+  
+    grid-template-columns: repeat(
+      4,
+      minmax(0, 1fr)
+    );
+  
+    gap: 14px;
+  }
+  
+  .metric {
+    position: relative;
+  
+    min-height: 112px;
+  
+    padding: 16px 13px;
+  
+    display: grid;
+  
+    grid-template-columns: 39px minmax(0, 1fr);
+  
+    column-gap: 11px;
+    row-gap: 6px;
+  
+    align-items: center;
+  
+    background:
+      linear-gradient(
+        145deg,
+        rgba(177, 203, 237, 0.12),
+        rgba(177, 203, 237, 0.025)
+      ),
+      rgba(34, 47, 65, 0.25);
+  
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  
+    border: 1px solid rgba(190, 211, 235, 0.20);
+  
+    border-radius: 17px;
+  
+    box-shadow:
+      0 8px 26px rgba(0, 0, 0, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      background 0.3s ease;
+  }
+  
+  .metric:hover {
+    transform: translateY(-5px);
+  
+    border-color: rgba(155, 203, 255, 0.45);
+  
+    background:
+      linear-gradient(
+        145deg,
+        rgba(177, 203, 237, 0.18),
+        rgba(177, 203, 237, 0.05)
+      );
+  
+    box-shadow:
+      0 14px 30px rgba(0, 0, 0, 0.22),
+      0 0 22px rgba(96, 151, 228, 0.08);
+  }
+  
+  .metric-icon {
+    width: 39px;
+    height: 39px;
+  
+    border-radius: 11px;
+  
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  
+  .metric .metric-icon {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+  
+  .metric-label {
+    grid-column: 2;
+    grid-row: 1;
+  
+    color: #e2ebf7;
+  
+    font-size: 12px;
+    font-weight: 600;
+  
+    line-height: 1.4;
+  }
+  
+  .metric strong {
+    grid-column: 2;
+    grid-row: 2;
+  
+    color: #f4f7fc;
+  
+    font-size: 28px;
+    font-weight: 650;
+  }
+  
+  .metric small {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  
+    color: #9eafc5;
+  
+    font-size: 10px;
+  
+    line-height: 1.4;
+  }
+  
+  /* ======================================================
+     13. COLORED METRIC ICONS
+     ====================================================== */
+  
+  .blue {
+    color: #75caff;
+  
+    background: rgba(44, 153, 222, 0.13);
+  }
+  
+  .amber {
+    color: #ffc372;
+  
+    background: rgba(227, 155, 57, 0.13);
+  }
+  
+  .green {
+    color: #73e5b3;
+  
+    background: rgba(48, 191, 131, 0.13);
+  }
+  
+  .purple {
+    color: #bda3fa;
+  
+    background: rgba(160, 113, 231, 0.13);
+  }
+  
+  /* ======================================================
+     14. CHAT HISTORY AND MESSAGE BUBBLES
+     ====================================================== */
+  
+  .user-message {
+    background: linear-gradient(
+      130deg,
+      rgba(76, 136, 216, 0.24),
+      rgba(76, 136, 216, 0.08)
+    );
+  
+    border: 1px solid rgba(150, 193, 255, 0.16);
+  
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  
+  .assistant-message p {
+    color: #b5c3d6;
+  }
+  
+  .small-shield {
+    background: rgba(99, 158, 238, 0.14);
+  
+    border: 1px solid rgba(170, 201, 245, 0.12);
+  }
+  
+  /* ======================================================
+     15. DOCUMENTS, RISKS, REPORTS AND SETTINGS
+     ====================================================== */
+  
+  .surface {
+    background:
+      linear-gradient(
+        145deg,
+        rgba(187, 211, 241, 0.07),
+        rgba(187, 211, 241, 0.02)
+      ),
+      rgba(22, 32, 46, 0.32);
+  
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  
+    border: 1px solid var(--glass-border);
+  
+    border-radius: 20px;
+  
+    box-shadow: var(--glass-shadow);
+  }
+  
+  .document-row {
+    border-bottom-color: rgba(190, 211, 235, 0.12);
+  }
+  
+  .document-row:hover {
+    background: rgba(190, 211, 235, 0.035);
+  }
+  
+  .primary-btn {
+    background: linear-gradient(
+      145deg,
+      #72a8ec,
+      #3869b5
+    );
+  
+    color: #ffffff;
+  
+    border: 1px solid rgba(163, 205, 255, 0.25);
+  
+    border-radius: 11px;
+  }
+  
+  .primary-btn:hover {
+    background: linear-gradient(
+      145deg,
+      #8cbcff,
+      #4b7dcc
+    );
+  }
+  
+  /* ======================================================
+     16. FOOTER
+     ====================================================== */
+  
+  .assistant-view footer {
+    color: rgba(185, 202, 224, 0.7);
+  }
+  
+  /* ======================================================
+     17. RESPONSIVE DESIGN
+     ====================================================== */
+  
+  @media (max-width: 1200px) {
+  
+    .sidebar {
+      width: 285px;
+    }
+  
+    .shell {
+      gap: 16px;
+      padding: 18px;
+    }
+  
+    .metric-grid {
+      grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+      );
+    }
+  
+  }
+  
+  @media (max-width: 700px) {
+  
+    .shell {
+      padding: 10px;
+      gap: 0;
+    }
+  
+    .sidebar,
+    .collapsed .sidebar {
+      position: fixed;
+  
+      top: 12px;
+      bottom: 12px;
+      left: 12px;
+  
+      width: min(290px, calc(100vw - 24px));
+      height: auto;
+  
+      padding: 17px 12px;
+  
+      border-radius: 20px;
+  
+      background: rgba(23, 35, 51, 0.88);
+  
+      transform: translateX(calc(-100% - 24px));
+  
+      transition: transform 0.3s ease;
+    }
+  
+    .sidebar.mobile-open {
+      transform: translateX(0);
+    }
+  
+    .collapsed .brand-label {
+      display: block;
+    }
+  
+    .header {
+      display: flex;
+      height: 54px;
+    }
+  
+    .header h1 {
+      font-size: 16px;
+    }
+  
+    .welcome {
+      padding: 25px 6px;
+    }
+  
+    .welcome h2 {
+      font-size: 27px;
+  
+      letter-spacing: -0.9px;
+    }
+  
+    .welcome > p {
+      font-size: 13px;
+  
+      margin-bottom: 24px;
+    }
+  
+    .composer {
+      padding: 13px;
+  
+      border-radius: 18px;
+    }
+  
+    .composer textarea {
+      font-size: 15px;
+    }
+  
+    .metric-grid {
+      gap: 10px;
+    }
+  
+    .metric {
+      padding: 12px 10px;
+  
+      grid-template-columns: 31px minmax(0, 1fr);
+  
+      column-gap: 8px;
+    }
+  
+    .metric .metric-icon {
+      width: 31px;
+      height: 31px;
+    }
+  
+    .metric-label {
+      font-size: 11px;
+    }
+  
+    .metric strong {
+      font-size: 23px;
+    }
+  
+    .bottom-composer {
+      padding: 0 6px;
+    }
+  
+  }
+  
+  @media (max-width: 360px) {
+  
+    .metric-grid {
+      grid-template-columns: 1fr;
+    }
+  
+  }
+  
+  /* ======================================================
+     END OF MODEL A
+     ====================================================== */
